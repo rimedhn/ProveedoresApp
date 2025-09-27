@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewModels="clr-namespace:ProveedoresApp.ViewModels"
+             x:Class="ProveedoresApp.Views.ProveedoresPage">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="10">
+            <Label Text="Gestión de Proveedores" FontSize="24" HorizontalOptions="Center"/>
+
+            <Entry Placeholder="Nombre" Text="{Binding Nombre}" />
+            <Entry Placeholder="Razón Social" Text="{Binding RazonSocial}" />
+            <Entry Placeholder="Teléfono" Text="{Binding Telefono}" Keyboard="Telephone" />
+            <Entry Placeholder="Email" Text="{Binding Email}" Keyboard="Email" />
+            <Entry Placeholder="Dirección" Text="{Binding Direccion}" />
+
+            <HorizontalStackLayout Spacing="10">
+                <Button Text="Agregar"
+                        Command="{Binding AgregarProveedorCommand}" />
+
+                <Button Text="Editar"
+                        Command="{Binding EditarProveedorCommand}"
+                        IsEnabled="{Binding ProveedorSeleccionado, Converter={StaticResource NullToBoolConverter}}" />
+
+                <Button Text="Eliminar"
+                        Command="{Binding EliminarProveedorCommand}"
+                        IsEnabled="{Binding ProveedorSeleccionado, Converter={StaticResource NullToBoolConverter}}" />
+            </HorizontalStackLayout>
+
+            <CollectionView x:Name="collectionView"
+                            ItemsSource="{Binding Proveedores}"
+                            SelectedItem="{Binding ProveedorSeleccionado, Mode=TwoWay}"
+                            SelectionMode="Single"
+                            HeightRequest="300"
+                            BackgroundColor="Transparent">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame BorderColor="DarkGray"
+                               CornerRadius="10"
+                               Padding="10"
+                               Margin="0,5"
+                               HasShadow="True"
+                               BackgroundColor="{Binding ., Converter={StaticResource SelectionFrameColorConverter}, ConverterParameter={x:Reference collectionView}}">
+                            <VerticalStackLayout>
+                                <Label Text="{Binding Nombre}" FontAttributes="Bold" FontSize="18"/>
+                                <Label Text="{Binding RazonSocial}" FontSize="14"/>
+                                <Label Text="{Binding Email}" FontSize="14" TextColor="DarkGray"/>
+                                <Label Text="{Binding Telefono}" FontSize="14" TextColor="DarkSlateGray"/>
+                                <Label Text="{Binding Direccion}" FontSize="14" TextColor="DimGray"/>
+                            </VerticalStackLayout>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
